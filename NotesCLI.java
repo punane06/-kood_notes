@@ -1,0 +1,38 @@
+package notes;
+
+import java.util.Scanner;
+
+public class NotesCLI {
+
+    public static void main(String[] args) {
+        userInterface();
+    }
+
+    public static void userInterface() {
+
+        int choice;
+        Scanner input = new Scanner(System.in);
+        System.out.println("\nWelcome to the Notes Tool!\n");
+        System.out.println("\nCollection: " + "[COLLECTION]\n");
+        System.out.println("\nSelect operation: \n");
+        do {
+            System.out.println("1. Show notes");
+            System.out.println("2. Add a note");
+            System.out.println("3. Delete a note");
+            System.out.println("4. Exit");
+            System.out.print("$> ");
+
+            while (!input.hasNextInt()) {
+                System.out.print("Try a number: ");
+                input.next(); // clear bad input
+            }
+
+            choice = input.nextInt();
+
+            System.out.println("Processing choice " + choice);
+        } while (choice != 4);
+
+        if (input != null) // close scanner
+            input.close();
+    }
+}

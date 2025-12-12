@@ -4,7 +4,7 @@ Program consists of:
 
 Main.java
 
-    NotesCLI.java
+    Notes.java 
     //Break down the project into manageable tasks, such as implementing the CLI first before moving on to file handling.
 
 
