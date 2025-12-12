@@ -1,5 +1,35 @@
 # NOTES
 
+Program consists of:
+
+Main.java
+
+    NotesCLI.java
+    //Break down the project into manageable tasks, such as implementing the CLI first before moving on to file handling.
+
+
+    FileHandling.java
+    //Create a functionality to manage text files for each collection. This should include logic to check if a file exists, load existing notes, and create a new file if it doesn't.
+
+    ...Edit/add as you wish.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--------
 Program should be continuously running until exited by the user.
 It should accept exactly one argument: [COLLECTION]
 Display Usage if no argument, incorrect number of arguments, or -h/--help is provided:
