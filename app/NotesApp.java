@@ -28,22 +28,18 @@ public class NotesApp {
 
             switch (choice) {
                 case 1:
-                    action = "Show note: ";
+                    action = "Show notes inside: ";
                     break;
                 case 2:
-                    action = "Add note: ";
+                    action = "Add note to: ";
                     break;
                 case 3:
-                    action = "Delete note: ";
+                    action = "Delete note from: ";
                 default:
                     break;
             }
             System.out.println("Processing choice " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
-            // (temporarily)
-            // about
-            // the
-            // next
-            // action
+                                                                                                                     // test
 
         } while (choice != 4);
 

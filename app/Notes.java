@@ -13,7 +13,7 @@ public class Notes {
         }
         String input = args[0];
 
-        System.out.println("You wish to edit note: " + input);
+        System.out.println("\nYou wish to edit note: " + input);
         // FileEditor.fileEditor(filename);
         NotesApp.userInterface(input); // User Interface
     }
