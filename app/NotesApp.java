@@ -25,6 +25,8 @@ public class NotesApp {
                     input.next(); // clear bad input
                     continue;
                 }
+                inputValue = input.nextInt();
+
                 if (inputValue > 4) {
                     System.out.print("Then selection only has 4 options, try on of them\n$> ");
                     input.next(); // clear input
