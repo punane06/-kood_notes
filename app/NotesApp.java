@@ -30,7 +30,7 @@ public class NotesApp {
                 if (inputValue > 4) {
                     System.out.print("Then selection only has 4 options, try on of them\n$> ");
                     input.next(); // clear input
-                    continue;
+                    // continue;
                 }
                 break;
             }
