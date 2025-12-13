@@ -10,14 +10,10 @@ import java.util.Scanner;
 
 public class NotesApp {
 
-    public static void main(String[] args) {
-        userInterface();
-    }
-
-    public static void userInterface() {
+    public static void userInterface(String inputCollection) {
 
         int choice;
-        Scanner input = new Scanner(System.in);
+        // Scanner input = new Scanner(System.in);
         System.out.println("\nWelcome to the Notes Tool!\n");
         System.out.println("\nCollection: " + "[COLLECTION]\n");
         System.out.println("\nSelect operation: \n");
@@ -40,5 +36,14 @@ public class NotesApp {
 
         if (input != null) // close scanner
             input.close();
+    }
+
+    public static void main(String[] args) {
+        if (args.length == 0) {
+            System.out.println("Please provide input for NotesApp.");
+            return;
+        }
+        String inputValue = args[0];
+        userInterface(inputValue);
     }
 }
