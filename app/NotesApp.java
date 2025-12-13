@@ -60,6 +60,10 @@ public class NotesApp {
 
             }
 
+            if (choice == 4) {
+                System.out.println("\n Bye!\n");
+            }
+
         } while (choice != 4);
 
         if (input != null) // close scanner
