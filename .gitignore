@@ -1,0 +1,9 @@
+# Compiled Java output
+/build/
+*.class
+
+# JVM / OS noise
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
