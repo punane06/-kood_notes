@@ -19,9 +19,18 @@ public class NotesApp {
             System.out.println("4. Exit");
             System.out.print("$> ");
 
-            while (!input.hasNextInt() || input.inputValue > 4) {
-                System.out.print("Try a number: ");
-                input.next(); // clear bad input
+            while (true) {
+                if (!input.hasNextInt()) {
+                    System.out.print("Try a number from the list above\n$> ");
+                    input.next(); // clear bad input
+                    continue;
+                }
+                if (inputValue > 4) {
+                    System.out.print("Then selection only has 4 options, try on of them\n$> ");
+                    input.next(); // clear input
+                    continue;
+                }
+
             }
 
             choice = input.nextInt();
