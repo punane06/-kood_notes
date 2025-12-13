@@ -38,8 +38,14 @@ public class NotesApp {
                 default:
                     break;
             }
-            System.out.println("Processing choice " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
-                                                                                                                     // test
+            System.out.println("\nYou have selected: " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
+                                                                                                                        // test
+
+            System.out.println("Here I would need to call a method NotesManager., with parameters:(String) \""
+                    + inputCollection + "\"" + " and: (integer) \"" + choice + "\"");
+
+            System.out.println(
+                    "What the NotesManager returned or printed: \n\n\n          text        \n          here        \n\n");
 
         } while (choice != 4);
 
