@@ -11,9 +11,9 @@ public class NotesApp {
         Scanner input = new Scanner(System.in);
         System.out.println("\nWelcome to the Notes Tool!\n");
         System.out.println("\nCollection: " + inputCollection);
-        System.out.println("\nSelect operation: \n");
+        System.out.println("\nSelect operation:");
         do {
-            System.out.println("1. Show notes");
+            System.out.println("\n1. Show notes");
             System.out.println("2. Add a note");
             System.out.println("3. Delete a note");
             System.out.println("4. Exit");
