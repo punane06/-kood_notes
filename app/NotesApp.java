@@ -20,12 +20,12 @@ public class NotesApp {
             System.out.print("$> ");
 
             while (true) {
+                inputValue = input.nextInt();
                 if (!input.hasNextInt()) {
                     System.out.print("Try a number from the list above\n$> ");
                     input.next(); // clear bad input
                     continue;
                 }
-                inputValue = input.nextInt();
 
                 if (inputValue > 4) {
                     System.out.print("Then selection only has 4 options, try on of them\n$> ");
