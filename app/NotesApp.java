@@ -46,14 +46,19 @@ public class NotesApp {
                     break;
             }
 
-            System.out.println("\nYou have selected: " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
-                                                                                                                        // test
+            if (choice != 4) {
+                // need to disable this selection if exit is selected
+                System.out.println(
+                        "\nYou have selected: " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
+                // test
 
-            System.out.println("Here I would need to call a method NotesManager., with parameters:(String) \""
-                    + inputCollection + "\"" + " and: (integer) \"" + choice + "\"");
+                System.out.println("Here I would need to call a method NotesManager., with parameters:(String) \""
+                        + inputCollection + "\"" + " and: (integer) \"" + choice + "\"");
 
-            System.out.println(
-                    "What the NotesManager returned or printed: \n\n\n          text        \n          here        \n\n");
+                System.out.println(
+                        "What the NotesManager returned or printed: \n\n\n          text        \n          here        \n\n");
+
+            }
 
         } while (choice != 4);
 
