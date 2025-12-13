@@ -4,7 +4,7 @@
 sisestati number 1-4).
 4. Koordineerib NoteManager'i (andmete loogika) ja FileStorage'i
 (püsivus). */
-package notes;
+package notes.app;
 
 import java.util.Scanner;
 

@@ -2,11 +2,11 @@
 1. Märkmete listi lugemisega failist.
 2. Märkmete listi kirjutamisega faili (Files.write).
 3. Faili loomisega, kui see puudub. */
-package notes;
+package notes.app;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+//import java.io.BufferedWriter;
+//import java.io.FileWriter;
+//import java.io.IOException;
 
 public class FileStorage {
     public static void fileEditor(String fileName) {

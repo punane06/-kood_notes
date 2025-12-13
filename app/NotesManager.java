@@ -4,7 +4,7 @@
  * 2. Märkmete kustutamisega indeksi järgi.
  * 3. Märkmete listi pakkumisega (getNotes()).
  */
-package notes;
+package notes.app;
 
 public class NotesManager {
 

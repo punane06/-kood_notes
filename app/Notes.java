@@ -3,7 +3,7 @@
 2. -h/--help lipu haldusega.
 3. Usage (abiteksti) kuvamisega.
 4. Rakenduse loogika käivitamisega (NotesApp.run()). */
-package notes;
+package notes.app;
 
 public class Notes {
     public static void main(String[] args) {
