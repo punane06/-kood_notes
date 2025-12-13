@@ -20,7 +20,7 @@ public class NotesApp {
             System.out.print("$> ");
 
             while (true) {
-                inputValue = input.nextInt();
+                int inputValue = input.nextInt();
                 if (!input.hasNextInt()) {
                     System.out.print("Try a number from the list above\n$> ");
                     input.next(); // clear bad input
