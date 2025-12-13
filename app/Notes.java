@@ -11,6 +11,11 @@ public class Notes {
             printHelp();
             return;
         }
+        if (args.length > 1) {
+            System.out.println(
+                    "Please select 1 Collection to edit\nThis must be a single string! \n Tip: try -h for more info\n");
+            return;
+        }
         String input = args[0];
 
         System.out.println("\nYou wish to edit note: " + input);
