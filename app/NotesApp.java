@@ -19,7 +19,7 @@ public class NotesApp {
             System.out.println("4. Exit");
             System.out.print("$> ");
 
-            while (!input.hasNextInt() || input.hasNext > 4) {
+            while (!input.hasNextInt() || input.inputValue > 4) {
                 System.out.print("Try a number: ");
                 input.next(); // clear bad input
             }
