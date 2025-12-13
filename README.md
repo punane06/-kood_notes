@@ -1,40 +1,57 @@
-# NOTES
+# Notes CLI Tool
 
-Program consists of:
+A robust, interactive **Command-Line Interface (CLI)** tool implemented in Java for managing short, single-line notes organized into persistent, user-defined collections.
 
-Main.java
+This project demonstrates programming fundamentals, effective data persistence, and comprehensive input validation, making the application reliable and maintainable.
 
-    Notes.java 
-    //Break down the project into manageable tasks, such as implementing the CLI first before moving on to file handling.
+## 👥 Contributors
 
+- Ragnar Raig _(Team Leader)_
+- Kadi Kerner
+- Ergo Tammel
 
-    FileHandling.java
-    //Create a functionality to manage text files for each collection. This should include logic to check if a file exists, load existing notes, and create a new file if it doesn't.
+## 🚀 Getting Started
 
-    ...Edit/add as you wish.
+The following steps cover how to obtain the project and prepare the environment.
 
+### 1. Clone the Repository
 
+To get a local copy of this project for development, testing, or code review:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
---------
-Program should be continuously running until exited by the user.
-It should accept exactly one argument: [COLLECTION]
-Display Usage if no argument, incorrect number of arguments, or -h/--help is provided:
+```bash
+# Use the actual command provided by your version control system
+$> git clone https://gitea.kood.tech/ragnarraig/notes
+$> cd notes
 ```
+
+### 2. Installation Prerequisites
+
+To successfully compile and run the Notes CLI Tool, the following must be installed:
+
+- **Java Development Kit (JDK)** version 8 or newer.
+- A functional command-line environment (Terminal, Command Prompt, PowerShell).
+
+## 💻 Usage
+
+The application requires exactly one command-line argument, which specifies the name of the note collection to manage.
+
+### Running the Application
+
+After compiling the code (e.g., using javac `Notes.java`), execute the program as follows:
+
+```bash
+# Example 1: Starting the tool for a new or existing collection named 'packing_list'
+$> java Notes.java packing_list
+
+# Example 2: Displaying the help message
 $> java Notes.java --help
+```
+
+### CLI Arguments and Help Message
+
+If the program is run without arguments, with an incorrect number of arguments, or with the help flags, the standard usage instructions are displayed:
+
+```bash
 Usage: java Notes.java [COLLECTION]
 
 This tool allows users to manage short single-line notes within a collection.
@@ -43,19 +60,59 @@ Options:
 -h, --help       Show this help message and exit
 [COLLECTION]     The name of the collection to manage
 ```
-## Database Management *
-* Create separate text file for each collection (if it doesn't exist)
-* Load existing file if collection exists
-* Persist notes and collections between runs of the tool
 
-## Error handling
-* Implement input validation for commands and note entries
-* Provide clear error messages, gracefully recovering without crashing
+## 💡 Interactive Example Session
 
-## Documentation
-* Create a README.md that includes:
+Below is a demonstration of the tool's core functionality using the collection `packing_list`:
 
-* Project overview and key features
-* Installation prerequisites
-* Usage and example commands
-* Contributors
+```bash
+$> java Notes.java packing_list
+Welcome to the notes tool!
+
+Collection: Packing List
+
+Select operation:
+
+1. Show notes
+2. Add a note
+3. Delete a note
+4. Exit
+$> 1
+
+Notes:
+001 - delorean
+002 - flux capacitor
+003 - brain-wave analyzer helmet
+004 - OUTATIME license plate
+
+---
+
+Select operation:
+...
+$> 2
+
+Enter the note:
+$> self-lacing shoes
+
+"self-lacing shoes" added to Packing List
+
+---
+
+Select operation:
+...
+$> 3
+
+Enter the number of the note to remove or 0 to cancel:
+...
+$> 003
+
+"brain-wave analyzer helmet" deleted from Packing List
+
+---
+
+Select operation:
+...
+$> 4
+
+Bye!
+```
