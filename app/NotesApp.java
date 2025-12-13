@@ -28,7 +28,7 @@ public class NotesApp {
             choice = input.nextInt();
 
             if (choice < 1 || choice > 4) {
-                System.out.print("Then selection only has 4 options, try on of them\n$> ");
+                System.out.println("Then selection only has 4 options, try on of these:\n");
                 // input.next(); // clear input
                 continue;
             }
