@@ -1,8 +1,14 @@
+/*1. Põhiline while (running) tsükkel.
+2. Menüü kuvamine.
+3. Kasutaja sisendi lugemine (Scanner) ja valideerimine (nt. kas
+sisestati number 1-4).
+4. Koordineerib NoteManager'i (andmete loogika) ja FileStorage'i
+(püsivus). */
 package notes;
 
 import java.util.Scanner;
 
-public class NotesCLI {
+public class NotesApp {
 
     public static void main(String[] args) {
         userInterface();
