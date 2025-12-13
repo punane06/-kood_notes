@@ -32,7 +32,7 @@ public class NotesApp {
                     input.next(); // clear input
                     continue;
                 }
-
+                break;
             }
 
             choice = input.nextInt();
