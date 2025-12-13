@@ -1,9 +1,3 @@
-/*1. Põhiline while (running) tsükkel.
-2. Menüü kuvamine.
-3. Kasutaja sisendi lugemine (Scanner) ja valideerimine (nt. kas
-sisestati number 1-4).
-4. Koordineerib NoteManager'i (andmete loogika) ja FileStorage'i
-(püsivus). */
 package notes.app;
 
 import java.util.Scanner;
@@ -13,7 +7,7 @@ public class NotesApp {
     public static void userInterface(String inputCollection) {
 
         int choice;
-        // Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
         System.out.println("\nWelcome to the Notes Tool!\n");
         System.out.println("\nCollection: " + "[COLLECTION]\n");
         System.out.println("\nSelect operation: \n");
