@@ -7,7 +7,7 @@ public class NotesApp {
     public static void userInterface(String inputCollection) {
 
         int choice;
-        String action = "";
+        String action = "nothing";
         Scanner input = new Scanner(System.in);
         System.out.println("\nWelcome to the Notes Tool!\n");
         System.out.println("\nCollection: " + inputCollection);
@@ -25,12 +25,6 @@ public class NotesApp {
             }
 
             choice = input.nextInt();
-            System.out.println("Processing choice " + choice + "\n\n" + action + "\"" + inputCollection + "\""); // notify
-                                                                                                                 // (temporarily)
-                                                                                                                 // about
-                                                                                                                 // the
-                                                                                                                 // next
-                                                                                                                 // action
 
             switch (choice) {
                 case 1:
@@ -44,6 +38,12 @@ public class NotesApp {
                 default:
                     break;
             }
+            System.out.println("Processing choice " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
+            // (temporarily)
+            // about
+            // the
+            // next
+            // action
 
         } while (choice != 4);
 
