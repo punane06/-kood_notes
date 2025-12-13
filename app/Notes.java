@@ -15,7 +15,7 @@ public class Notes {
 
         System.out.println("You wish to edit note: " + input);
         // FileEditor.fileEditor(filename);
-        // NotesApp.userInterface(input); // User Interface
+        NotesApp.userInterface(input); // User Interface
     }
 
     private static void printHelp() {
