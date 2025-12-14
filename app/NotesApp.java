@@ -48,7 +48,7 @@ public class NotesApp {
                             // memory
                         Scanner note = new Scanner(System.in);
                         System.out.print("Enter the note:\n$> ");
-                        NotesManager.addNotes(note);
+                        NotesManager.addNotes(note.toString());
                         System.out.println("\"" + note + "\"" + " added to: " + inputCollection);
                         if (note != null) // close scanner
                             note.close();
