@@ -9,7 +9,7 @@ import javax.sound.sampled.SourceDataLine;
 public class NotesApp {
 
     public static void userInterface(String inputCollection) {
-
+        NotesManager nm = new NotesManager(null);
         int choice;
         String action = "nothing";
         Scanner input = new Scanner(System.in);
@@ -41,14 +41,14 @@ public class NotesApp {
 
                 switch (choice) {
                     case 1: // Show notes - get notes from NoteManager and print out List
-                        System.out.println(getNotes);
+                        System.out.println(getNotes());
                         // action = "Show notes inside: ";
                         break;
                     case 2: // Add a note - get note input from user and use NoteManager to write it to
                             // memory
                         Scanner note = new Scanner(System.in);
                         System.out.print("Enter the note:\n$> ");
-                        NotesManager.addNotes(note.toString());
+                        nm.addNotes(note.toString());
                         System.out.println("\"" + note + "\"" + " added to: " + inputCollection);
                         if (note != null) // close scanner
                             note.close();
@@ -61,7 +61,7 @@ public class NotesApp {
                             break;
                         }
                         if (index.hasNextInt()) {
-                            NotesManager.deleteNote(index.nextInt);
+                            nm.deleteNote(index.nextInt());
                         }
                         if (index != null) // close scanner
                             index.close();
@@ -83,8 +83,8 @@ public class NotesApp {
             input.close();
     }
 
-    public List<String> getNotes() {
-        List<String> notes = NotesManager.getNotes();
+    public static List<String> getNotes() {
+        List<String> notes = nm.getNote();
         return notes;
     }
 
