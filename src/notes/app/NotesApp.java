@@ -4,21 +4,18 @@ package notes.app;
 import java.util.List;
 import java.util.Scanner;
 
-import javax.sound.sampled.SourceDataLine;
-
 public class NotesApp {
 
     public static void userInterface(String inputCollection) {
 
         FileStorage storage = new FileStorage("Collections"); // If folder doesn't exist, create
-        List<String> initialNotes = storage.load(inputCollection); // 2. Load notes from file (or empty list if file
+        List<String> initialNotes = storage.load(inputCollection); // Load notes from file (or empty list if file
                                                                    // doesn't exist)
-        NotesManager nm = new NotesManager(initialNotes);
+        NotesManager nm = new NotesManager(initialNotes); // Get the initial notes
 
         int choice;
-        // String action = "nothing";
-        Scanner input = new Scanner(System.in);
-        System.out.println("\nWelcome to the Notes Tool!\n");
+        Scanner input = new Scanner(System.in); // Get input
+        System.out.println("\nWelcome to the Notes Tool!\n"); // Welcome, start
         System.out.println("\nCollection: " + inputCollection);
         System.out.println("\nSelect operation:");
         do {
