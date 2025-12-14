@@ -57,7 +57,7 @@ public class NotesApp {
                     case 3:
                         Scanner index = new Scanner(System.in);
                         System.out.println("Enter the number of the note to remove or 0 to cancel:");
-                        if (index == 0) {
+                        if (index.nextInt() == 0) {
                             break;
                         }
                         if (index.hasNextInt()) {
