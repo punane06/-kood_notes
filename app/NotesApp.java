@@ -1,6 +1,10 @@
+//NotesApp class ask user about the possible actions, print notes, proceed with editing notes or deleting notes,
 package notes.app;
 
+import java.util.List;
 import java.util.Scanner;
+
+import javax.sound.sampled.SourceDataLine;
 
 public class NotesApp {
 
@@ -33,30 +37,39 @@ public class NotesApp {
                 continue;
             }
 
-            switch (choice) {
-                case 1:
-                    action = "Show notes inside: ";
-                    break;
-                case 2:
-                    action = "Add note to: ";
-                    break;
-                case 3:
-                    action = "Delete note from: ";
-                default:
-                    break;
-            }
-
             if (choice != 4) {
-                // need to disable this selection if exit is selected
-                System.out.println(
-                        "\nYou have selected: " + choice + "\n\n" + action + "\"" + inputCollection + "\"\n\n"); // notify
-                // test
 
-                System.out.println("Here I would need to call a method NotesManager., with parameters:(String) \""
-                        + inputCollection + "\"" + " and: (integer) \"" + choice + "\"");
-
-                System.out.println(
-                        "What the NotesManager returned or printed: \n\n\n          text        \n          here        \n\n");
+                switch (choice) {
+                    case 1: // Show notes - get notes from NoteManager and print out List
+                        System.out.println(getNotes);
+                        // action = "Show notes inside: ";
+                        break;
+                    case 2: // Add a note - get note input from user and use NoteManager to write it to
+                            // memory
+                        Scanner note = new Scanner(System.in);
+                        System.out.print("Enter the note:\n$> ");
+                        NotesManager.addNotes(note);
+                        System.out.println("\"" + note + "\"" + " added to: " + inputCollection);
+                        if (note != null) // close scanner
+                            note.close();
+                        // action = "Add note to: ";
+                        break;
+                    case 3:
+                        Scanner index = new Scanner(System.in);
+                        System.out.println("Enter the number of the note to remove or 0 to cancel:");
+                        if (index == 0) {
+                            break;
+                        }
+                        if (index.hasNextInt()) {
+                            NotesManager.deleteNote(index.nextInt);
+                        }
+                        if (index != null) // close scanner
+                            index.close();
+                        // action = "Delete note from: ";
+                        break;
+                    default:
+                        break;
+                }
 
             }
 
@@ -68,6 +81,11 @@ public class NotesApp {
 
         if (input != null) // close scanner
             input.close();
+    }
+
+    public List<String> getNotes() {
+        List<String> notes = NotesManager.getNotes();
+        return notes;
     }
 
     public static void main(String[] args) {

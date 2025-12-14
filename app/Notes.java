@@ -1,8 +1,5 @@
-/*main meetod. Tegeleb ainult:
-1. CLI argumentide arvu kontrolliga.
-2. -h/--help lipu haldusega.
-3. Usage (abiteksti) kuvamisega.
-4. Rakenduse loogika käivitamisega (NotesApp.run()). */
+//Main class, print hello, print which note user is modifying. when no or false arguments are used, print help
+//With proper argument, proceed to NotesApp.userInterface with argument Collection name.
 package notes.app;
 
 public class Notes {
@@ -13,14 +10,13 @@ public class Notes {
         }
         if (args.length > 1) {
             System.out.println(
-                    "Please select 1 Collection to edit\nThis must be a single string! \n Tip: try -h for more info\n");
+                    "Please select 1 Collection to edit\nThis must be a single string! \n\nTip: try -h for more info\n");
             return;
         }
         String input = args[0];
 
         System.out.println("\nYou wish to edit note: " + input);
-        // FileEditor.fileEditor(filename);
-        NotesApp.userInterface(input); // User Interface
+        NotesApp.userInterface(input);
     }
 
     private static void printHelp() {
