@@ -11,7 +11,7 @@ public class NotesApp {
     public static void userInterface(String inputCollection) {
         NotesManager nm = new NotesManager(null);
         int choice;
-        String action = "nothing";
+        // String action = "nothing";
         Scanner input = new Scanner(System.in);
         System.out.println("\nWelcome to the Notes Tool!\n");
         System.out.println("\nCollection: " + inputCollection);
@@ -30,6 +30,9 @@ public class NotesApp {
             }
 
             choice = input.nextInt();
+            input.nextLine();
+            // if (input != null) // close scanner
+            // input.close();
 
             if (choice < 1 || choice > 4) {
                 System.out.println("\nThe selection only has 4 options, try on of these:");
@@ -41,30 +44,26 @@ public class NotesApp {
 
                 switch (choice) {
                     case 1: // Show notes - get notes from NoteManager and print out List
-                        System.out.println(getNotes());
+                        System.out.println(nm.getNote());
                         // action = "Show notes inside: ";
                         break;
                     case 2: // Add a note - get note input from user and use NoteManager to write it to
                             // memory
-                        Scanner note = new Scanner(System.in);
                         System.out.print("Enter the note:\n$> ");
-                        nm.addNotes(note.toString());
+                        String note = input.nextLine();
+                        nm.addNotes(note);
                         System.out.println("\"" + note + "\"" + " added to: " + inputCollection);
-                        if (note != null) // close scanner
-                            note.close();
-                        // action = "Add note to: ";
                         break;
                     case 3:
-                        Scanner index = new Scanner(System.in);
                         System.out.println("Enter the number of the note to remove or 0 to cancel:");
-                        if (index.nextInt() == 0) {
+                        if (input.nextInt() == 0) {
                             break;
                         }
-                        if (index.hasNextInt()) {
-                            nm.deleteNote(index.nextInt());
+                        if (input.hasNextInt()) {
+                            nm.deleteNote(input.nextInt());
+                            break;
                         }
-                        if (index != null) // close scanner
-                            index.close();
+
                         // action = "Delete note from: ";
                         break;
                     default:
@@ -83,10 +82,13 @@ public class NotesApp {
             input.close();
     }
 
-    public static List<String> getNotes() {
-        List<String> notes = nm.getNote();
-        return notes;
-    }
+    /*
+     * public static List<String> getNotes() {
+     * NotesManager nm = new NotesManager(null);
+     * List<String> notes = nm.getNote();
+     * return notes;
+     * }
+     */
 
     public static void main(String[] args) {
         if (args.length == 0) {
