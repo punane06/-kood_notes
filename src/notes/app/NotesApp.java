@@ -59,10 +59,21 @@ public class NotesApp {
                         break;
                     case 3:
                         printNotes(nm); // Number to delete, cancel, check input
-                        System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
-                        int index = input.nextInt();
-                        input.nextLine();
+                        // System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
+                        int index = -1;
 
+                        while (true) {
+                            System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
+                            String line = input.nextLine(); // read user input
+
+                            if (line.matches("\\d+")) { // simple check: contains only digits
+                                index = Integer.parseInt(line);
+                                break; // valid number, exit loop
+                            } else {
+                                System.out.println("\nInvalid input. Please enter a number.\nnotes:");
+                                printNotes(nm);
+                            }
+                        }
                         if (index == 0) {
                             System.out.println("\nCancelled.");
                         } else if (nm.deleteNote(index)) {
