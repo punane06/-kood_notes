@@ -44,36 +44,37 @@ public class NotesApp {
 
                 switch (choice) {
                     case 1: // Show notes - get notes from NoteManager and print out List
-                        System.out.println(nm.getNote());
+                        printNotes(nm);
                         // action = "Show notes inside: ";
                         break;
                     case 2: // Add a note - get note input from user and use NoteManager to write it to
                             // memory
-                        System.out.print("Enter the note:\n$> ");
+                        System.out.print("\nEnter the note:\n$> ");
                         String note = input.nextLine();
                         nm.addNotes(note);
-                        System.out.println("\"" + note + "\"" + " added to: " + inputCollection);
+                        System.out.println("\n\"" + note + "\"" + " added to: " + inputCollection);
                         break;
                     case 3:
-                        System.out.println("Enter the number of the note to remove or 0 to cancel:");
-                        if (input.nextInt() == 0) {
-                            break;
-                        }
-                        if (input.hasNextInt()) {
-                            nm.deleteNote(input.nextInt());
-                            break;
-                        }
+                        printNotes(nm); // Number to delete, cancel, check input
+                        System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
+                        int index = input.nextInt();
+                        input.nextLine();
 
-                        // action = "Delete note from: ";
+                        if (index == 0) {
+                            System.out.println("\nCancelled.");
+                        } else if (!nm.deleteNote(index)) {
+                            System.out.println("\nInvalid note number.");
+                        }
                         break;
+
+                    case 4:
+                        System.out.println("\nBye!\n");
+                        break;
+
                     default:
                         break;
                 }
 
-            }
-
-            if (choice == 4) {
-                System.out.println("\n Bye!\n");
             }
 
         } while (choice != 4);
@@ -82,13 +83,20 @@ public class NotesApp {
             input.close();
     }
 
-    /*
-     * public static List<String> getNotes() {
-     * NotesManager nm = new NotesManager(null);
-     * List<String> notes = nm.getNote();
-     * return notes;
-     * }
-     */
+    private static void printNotes(NotesManager nm) {
+        List<String> notes = nm.getNote();
+        System.out.println("\n-----");
+
+        if (notes.isEmpty()) {
+            System.out.println("\n(no notes)");
+            return;
+        }
+        for (int i = 0; i < notes.size(); i++) {
+            System.out.printf("%03d - %s%n", i + 1, notes.get(i));
+        }
+        System.out.println("-----");
+
+    }
 
     public static void main(String[] args) {
         if (args.length == 0) {
