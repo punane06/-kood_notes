@@ -85,15 +85,17 @@ public class NotesApp {
 
     private static void printNotes(NotesManager nm) {
         List<String> notes = nm.getNote();
+        System.out.println("\n-----");
 
         if (notes.isEmpty()) {
             System.out.println("\n(no notes)");
             return;
         }
-
         for (int i = 0; i < notes.size(); i++) {
-            System.out.printf("\n-----\n%03d - %s%n", i + 1, notes.get(i) + "\n-----");
+            System.out.printf("%03d - %s%n", i + 1, notes.get(i));
         }
+        System.out.println("-----");
+
     }
 
     public static void main(String[] args) {
