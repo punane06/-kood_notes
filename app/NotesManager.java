@@ -16,8 +16,8 @@ public class NotesManager {
     //Internal stoage: list of notes stored in memory
     private List<String> notes;
     
-    public NotesManaged(List<String> initialNotes) {
-        //if list is null, start with an empty list (insted of crashing)
+    public NotesManager(List<String> initialNotes) {
+        //if list is null, start with an empty list (instead of crashing)
         this.notes = (initialNotes != null) ? initialNotes : new ArrayList<>();
     }
     
@@ -27,20 +27,20 @@ public class NotesManager {
         }
     }
 
-    public List<String> getNotes() {
+    public List<String> getNote() {
         return this.notes;
     }
     
     public boolean deleteNote(int userIndex) {
         //Index conversion: 1 (user view) -> 0 (list index)
         int actualIndex = userIndex - 1;
-        //Validation: check if intex is whit list bounds
+        //Validation: check if index is within list bounds
         if (actualIndex >= 0 && actualIndex < this.notes.size()) {
             //Delete
             this.notes.remove(actualIndex);
             return true;
         } else {
-            //Delete failed, beacause invalid index
+            //Delete failed, because invalid index
             return false;
         }
     }
