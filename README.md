@@ -35,16 +35,23 @@ To successfully compile and run the Notes CLI Tool, the following must be instal
 
 The application requires exactly one command-line argument, which specifies the name of the note collection to manage.
 
+### Compiling the application
+
+To successfully compile the code use the command in folder notes:
+```bash
+javac -d build -sourcepath src src/notes/app/*.java
+```
+
 ### Running the Application
 
-After compiling the code (e.g., using javac `Notes.java`), execute the program as follows:
+After compiling the code, execute the program as follows:
 
 ```bash
-# Example 1: Starting the tool for a new or existing collection named 'packing_list'
-$> java Notes.java packing_list
+# Example 1: Starting the tool for a new or existing collection named 'demonotes'
+$> java -cp build notes.app.Notes DemoNotes
 
 # Example 2: Displaying the help message
-$> java Notes.java --help
+$> java -cp build notes.app.Notes --help or -h
 ```
 
 ### CLI Arguments and Help Message
@@ -60,6 +67,20 @@ Options:
 -h, --help       Show this help message and exit
 [COLLECTION]     The name of the collection to manage
 ```
+If more than one argument is passed to the program, it guides you to the help page
+
+```bash
+java -cp build notes.app.Notes DemoNotes DemoNotes2
+
+# Output: 
+
+Please select 1 Collection to edit
+This must be a single string! 
+
+Tip: try -h for more info
+
+```
+
 
 ## 💡 Interactive Example Session
 
