@@ -1,4 +1,4 @@
-package app;
+package notes.app;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -43,12 +43,11 @@ public class FileStorage {
 
         try {
             Files.write(
-                file,
-                notes,
-                StandardCharsets.UTF_8,
-                StandardOpenOption.CREATE,
-                StandardOpenOption.TRUNCATE_EXISTING
-            );
+                    file,
+                    notes,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException e) {
             System.out.println("Error: Could not save collection file: " + e.getMessage());
         }
@@ -70,7 +69,8 @@ public class FileStorage {
     }
 
     private String sanitize(String name) {
-        if (name == null || name.isBlank()) return "default";
+        if (name == null || name.isBlank())
+            return "default";
         return name.trim().replaceAll("[^a-zA-Z0-9_-]", "_").toLowerCase();
     }
 }

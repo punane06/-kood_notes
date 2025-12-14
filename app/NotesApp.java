@@ -9,7 +9,12 @@ import javax.sound.sampled.SourceDataLine;
 public class NotesApp {
 
     public static void userInterface(String inputCollection) {
-        NotesManager nm = new NotesManager(null);
+
+        FileStorage storage = new FileStorage("Collections"); // If folder doesn't exist, create
+        List<String> initialNotes = storage.load(inputCollection); // 2. Load notes from file (or empty list if file
+                                                                   // doesn't exist)
+        NotesManager nm = new NotesManager(initialNotes);
+
         int choice;
         // String action = "nothing";
         Scanner input = new Scanner(System.in);
@@ -52,6 +57,7 @@ public class NotesApp {
                         System.out.print("\nEnter the note:\n$> ");
                         String note = input.nextLine();
                         nm.addNotes(note);
+                        storage.save(inputCollection, nm.getNote());
                         System.out.println("\n\"" + note + "\"" + " added to: " + inputCollection);
                         break;
                     case 3:
@@ -62,12 +68,16 @@ public class NotesApp {
 
                         if (index == 0) {
                             System.out.println("\nCancelled.");
-                        } else if (!nm.deleteNote(index)) {
+                        } else if (nm.deleteNote(index)) {
+                            storage.save(inputCollection, nm.getNote()); // after deleting, save file
+                            System.out.println("\nNote deleted.");
+                        } else {
                             System.out.println("\nInvalid note number.");
                         }
                         break;
 
                     case 4:
+                        storage.save(inputCollection, nm.getNote()); // save on exit
                         System.out.println("\nBye!\n");
                         break;
 
