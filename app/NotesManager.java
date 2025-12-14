@@ -29,4 +29,15 @@ public class NotesManager {
     public List<String> getNotes() {
         return this.notes;
     }
+    
+    public boolean deleteNote(int usedIndex) {
+        int actualIndex = userIndex - 1;
+
+        if (actualIndex >= 0 && actualIndex < this.notes.size()) {
+            this.notes.remove(actualIndex);
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
