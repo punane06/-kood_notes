@@ -11,7 +11,7 @@ import java.util.List;
  */
 public class NotesManager {
     //Internal stoage: list of notes stored in memory
-    private List<String> notes;
+    private final List<String> notes;
     
     /**
      * Initializes a new NotesManager instance.

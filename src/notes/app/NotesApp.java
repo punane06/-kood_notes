@@ -28,7 +28,6 @@ public class NotesApp {
             while (!input.hasNextInt()) {
                 System.out.print("Try a number from the list above\n$> ");
                 input.next(); // clear bad input
-                continue;
             }
 
             choice = input.nextInt();
