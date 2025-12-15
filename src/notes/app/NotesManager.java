@@ -1,6 +1,7 @@
 package notes.app;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -11,7 +12,7 @@ import java.util.List;
  */
 public class NotesManager {
     //Internal stoage: list of notes stored in memory
-    private List<String> notes;
+    private final List<String> notes;
     
     /**
      * Initializes a new NotesManager instance.
@@ -32,21 +33,24 @@ public class NotesManager {
      * after trimming whitespace.
      *
      * @param content The text content of the new single-line note.
+     * @return {@code true} if the note was added successfully, {@code false} otherwise.
      */
-    public void addNotes(String content) {
+    public boolean addNote(String content) {
         if (content != null && !content.trim().isEmpty()) {
             this.notes.add(content.trim());
+            return true;
         }
+        return false;
     }
 
     /**
-     * Returns the internal list of all currently managed notes.
-     * *Note: Returns a direct reference to the internal list, allowing external 
-     * modification if not handled carefully.*
-     * * @return A {@code List<String>} containing all notes.
+     * Returns an unmodifiable view of the internal list of all currently managed notes.
+     * This prevents accidental external modification of the notes list.
+     *
+     * @return An unmodifiable {@code List<String>} containing all notes.
      */
-    public List<String> getNote() {
-        return this.notes;
+    public List<String> getNotes() {
+        return Collections.unmodifiableList(this.notes);
     }
     
     /**
@@ -55,20 +59,19 @@ public class NotesManager {
      * checking before attempting deletion.
      *
      * @param userIndex The index of the note to delete, as seen by the user (1, 2, 3, ...).
-     * @return {@code true} if the note was successfully deleted (index was valid);
-     * {@code false} if deletion failed (index was out of bounds).
+     * @return The content of the deleted note as a {@code String} if successful,
+     * or {@code null} if the index was out of bounds.
      */
-    public boolean deleteNote(int userIndex) {
+    public String deleteNote(int userIndex) {
         //Index conversion: 1 (user view) -> 0 (list index)
         int actualIndex = userIndex - 1;
         //Validation: check if index is within list bounds
         if (actualIndex >= 0 && actualIndex < this.notes.size()) {
-            //Delete
-            this.notes.remove(actualIndex);
-            return true;
+            //Delete and return the deleted note's content
+            return this.notes.remove(actualIndex);
         } else {
             //Delete failed, because invalid index
-            return false;
+            return null;
         }
     }
 }

@@ -37,7 +37,8 @@ The application requires exactly one command-line argument, which specifies the 
 
 ### Compiling the application
 
-To successfully compile the code use the command in folder notes:
+To successfully compile the code use the command in the project root (run from the `notes` folder):
+
 ```bash
 javac -d build -sourcepath src src/notes/app/*.java
 ```
@@ -48,18 +49,23 @@ After compiling the code, execute the program as follows:
 
 ```bash
 # Example 1: Starting the tool for a new or existing collection named 'demonotes'
-$> java -cp build notes.app.Notes DemoNotes
+$> java -cp build notes.app.Notes demonotes
 
 # Example 2: Displaying the help message
-$> java -cp build notes.app.Notes --help or -h
+$> java -cp build notes.app.Notes --help
 ```
+
+Notes:
+
+- The commands above work on Unix-like shells (bash) and on Windows (Command Prompt or PowerShell) when run from the project root directory. There is no additional classpath separator needed for this simple run (only the `build` folder).
+- If you prefer an IDE (IntelliJ, Eclipse), import the project as a Java project and run the `notes.app.Notes` main class.
 
 ### CLI Arguments and Help Message
 
 If the program is run without arguments, with an incorrect number of arguments, or with the help flags, the standard usage instructions are displayed:
 
 ```bash
-Usage: java Notes.java [COLLECTION]
+Usage: java -cp build notes.app.Notes [COLLECTION]
 
 This tool allows users to manage short single-line notes within a collection.
 
@@ -67,27 +73,27 @@ Options:
 -h, --help       Show this help message and exit
 [COLLECTION]     The name of the collection to manage
 ```
+
 If more than one argument is passed to the program, it guides you to the help page
 
 ```bash
 java -cp build notes.app.Notes DemoNotes DemoNotes2
 
-# Output: 
+# Output:
 
 Please select 1 Collection to edit
-This must be a single string! 
+This must be a single string!
 
 Tip: try -h for more info
 
 ```
-
 
 ## 💡 Interactive Example Session
 
 Below is a demonstration of the tool's core functionality using the collection `packing_list`:
 
 ```bash
-$> java Notes.java packing_list
+$> java -cp build notes.app.Notes packing_list
 Welcome to the notes tool!
 
 Collection: Packing List

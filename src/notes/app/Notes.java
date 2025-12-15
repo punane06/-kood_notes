@@ -19,7 +19,7 @@ public class Notes {
     }
 
     private static void printHelp() {
-        System.out.println("Usage: java Notes.java [COLLECTION]\n");
+        System.out.println("Usage: java -cp build notes.app.Notes [COLLECTION]\n");
         System.out.println("This tool allows users to manage short single-line notes within a collection.\n");
         System.out.println("Options:");
         System.out.println("-h, --help      Show this help message and exit");

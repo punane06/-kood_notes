@@ -14,95 +14,111 @@ public class NotesApp {
         NotesManager nm = new NotesManager(initialNotes); // Get the initial notes
 
         int choice;
-        Scanner input = new Scanner(System.in); // Get input
-        System.out.println("\nWelcome to the Notes Tool!\n"); // Welcome, start
-        System.out.println("\nCollection: " + inputCollection);
-        System.out.println("\nSelect operation:");
-        do {
-            System.out.println("\n1. Show notes");
-            System.out.println("2. Add a note");
-            System.out.println("3. Delete a note");
-            System.out.println("4. Exit");
-            System.out.print("$> ");
+        try (Scanner input = new Scanner(System.in)) { // Get input
+            System.out.println("\nWelcome to the Notes Tool!\n"); // Welcome, start
+            System.out.println("\nCollection: " + formatCollectionName(inputCollection));
+            do {
+                System.out.println("\nSelect operation:");
+                System.out.println("\n1. Show notes");
+                System.out.println("2. Add a note");
+                System.out.println("3. Delete a note");
+                System.out.println("4. Exit");
+                System.out.print("$> ");
 
-            while (!input.hasNextInt()) {
-                System.out.print("Try a number from the list above\n$> ");
-                input.next(); // clear bad input
-                continue;
-            }
+                while (!input.hasNextInt()) {
+                    System.out.print("Try a number from the list above\n$> ");
+                    input.next(); // clear bad input
+                }
 
-            choice = input.nextInt();
-            input.nextLine();
-            // if (input != null) // close scanner
-            // input.close();
+                choice = input.nextInt();
+                input.nextLine();
 
-            if (choice < 1 || choice > 4) {
-                System.out.println("\nThe selection only has 4 options, try on of these:");
-                // input.next(); // clear input
-                continue;
-            }
-
-            if (choice != 4) {
+                if (choice < 1 || choice > 4) {
+                    System.out.println("\nThe selection only has 4 options, try on of these:");
+                    continue;
+                }
 
                 switch (choice) {
                     case 1: // Show notes - get notes from NoteManager and print out List
                         printNotes(nm);
-                        // action = "Show notes inside: ";
                         break;
                     case 2: // Add a note - get note input from user and use NoteManager to write it to
                             // memory
                         System.out.print("\nEnter the note:\n$> ");
                         String note = input.nextLine();
-                        nm.addNotes(note);
-                        storage.save(inputCollection, nm.getNote());
-                        System.out.println("\n\"" + note + "\"" + " added to: " + inputCollection);
+                        if (note.trim().isEmpty()) {
+                            System.out.println("\nNote cannot be empty.");
+                            break;
+                        }
+                        nm.addNote(note);
+                        storage.save(inputCollection, nm.getNotes());
+                        System.out.println("\n\"" + note + "\"" + " added to: " + formatCollectionName(inputCollection));
                         break;
                     case 3:
-                        printNotes(nm); // Number to delete, cancel, check input
-                        // System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
-                        int index = -1;
-
-                        while (true) {
-                            System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
-                            String line = input.nextLine(); // read user input
-
-                            if (line.matches("\\d+")) { // simple check: contains only digits
-                                index = Integer.parseInt(line);
-                                break; // valid number, exit loop
-                            } else {
-                                System.out.println("\nInvalid input. Please enter a number.\nnotes:");
-                                printNotes(nm);
-                            }
-                        }
-                        if (index == 0) {
-                            System.out.println("\nCancelled.");
-                        } else if (nm.deleteNote(index)) {
-                            storage.save(inputCollection, nm.getNote()); // after deleting, save file
-                            System.out.println("\nNote deleted.");
-                        } else {
-                            System.out.println("\nInvalid note number.");
-                        }
-                        break;
-
-                    case 4:
-                        storage.save(inputCollection, nm.getNote()); // save on exit
-                        System.out.println("\nBye!\n");
+                        handleDeleteNote(input, nm, storage, inputCollection);
                         break;
 
                     default:
                         break;
                 }
+            } while (choice != 4);
 
+            storage.save(inputCollection, nm.getNotes()); // save on exit
+            System.out.println("\nBye!\n");
+
+        }
+    }
+
+    private static void handleDeleteNote(Scanner input, NotesManager nm, FileStorage storage, String inputCollection) {
+        if (nm.getNotes().isEmpty()) {
+            System.out.println("\n(no notes to delete)");
+            return;
+        }
+        int index = -1;
+        while (true) {
+            printNotes(nm);
+            System.out.print("\nEnter note number to delete or 0 to cancel:\n$> ");
+            String line = input.nextLine(); // read user input
+
+            if (line.matches("\\d+")) { // simple check: contains only digits
+                index = Integer.parseInt(line);
+                break; // valid number, exit loop
+            } else {
+                System.out.println("\nInvalid input. Please enter a number.");
             }
+        }
+        if (index == 0) {
+            System.out.println("\nCancelled.");
+        } else {
+            String deletedNote = nm.deleteNote(index);
+            if (deletedNote != null) {
+                storage.save(inputCollection, nm.getNotes()); // after deleting, save file
+                System.out.println(
+                        "\n\"" + deletedNote + "\" deleted from " + formatCollectionName(inputCollection));
+            } else {
+                System.out.println("\nInvalid note number.");
+            }
+        }
+    }
 
-        } while (choice != 4);
 
-        if (input != null) // close scanner
-            input.close();
+
+    private static String formatCollectionName(String name) {
+        if (name == null || name.isEmpty()) {
+            return "";
+        }
+        String[] words = name.replace("_", " ").replace("-", " ").split("\\s+");
+        StringBuilder formattedName = new StringBuilder();
+        for (String word : words) {
+            if (word.length() > 0) {
+                formattedName.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(" ");
+            }
+        }
+        return formattedName.toString().trim();
     }
 
     private static void printNotes(NotesManager nm) {
-        List<String> notes = nm.getNote();
+        List<String> notes = nm.getNotes();
         System.out.println("\n-----");
 
         if (notes.isEmpty()) {
