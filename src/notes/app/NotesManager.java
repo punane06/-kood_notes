@@ -58,17 +58,16 @@ public class NotesManager {
      * @return {@code true} if the note was successfully deleted (index was valid);
      * {@code false} if deletion failed (index was out of bounds).
      */
-    public boolean deleteNote(int userIndex) {
+    public String deleteNote(int userIndex) {
         //Index conversion: 1 (user view) -> 0 (list index)
         int actualIndex = userIndex - 1;
         //Validation: check if index is within list bounds
         if (actualIndex >= 0 && actualIndex < this.notes.size()) {
-            //Delete
-            this.notes.remove(actualIndex);
-            return true;
+            //Delete and return the deleted note's content
+            return this.notes.remove(actualIndex);
         } else {
             //Delete failed, because invalid index
-            return false;
+            return null;
         }
     }
 }

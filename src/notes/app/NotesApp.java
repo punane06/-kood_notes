@@ -54,7 +54,7 @@ public class NotesApp {
                         String note = input.nextLine();
                         nm.addNotes(note);
                         storage.save(inputCollection, nm.getNote());
-                        System.out.println("\n\"" + note + "\"" + " added to: " + inputCollection);
+                        System.out.println("\n\"" + note + "\"" + " added to: " + formatCollectionName(inputCollection));
                         break;
                     case 3:
                         printNotes(nm); // Number to delete, cancel, check input
@@ -75,11 +75,14 @@ public class NotesApp {
                         }
                         if (index == 0) {
                             System.out.println("\nCancelled.");
-                        } else if (nm.deleteNote(index)) {
-                            storage.save(inputCollection, nm.getNote()); // after deleting, save file
-                            System.out.println("\nNote deleted.");
                         } else {
-                            System.out.println("\nInvalid note number.");
+                            String deletedNote = nm.deleteNote(index);
+                            if (deletedNote != null) {
+                                storage.save(inputCollection, nm.getNote()); // after deleting, save file
+                                System.out.println("\n\"" + deletedNote + "\" deleted from " + formatCollectionName(inputCollection));
+                            } else {
+                                System.out.println("\nInvalid note number.");
+                            }
                         }
                         break;
 
