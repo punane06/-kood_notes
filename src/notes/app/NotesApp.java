@@ -16,7 +16,7 @@ public class NotesApp {
         int choice;
         Scanner input = new Scanner(System.in); // Get input
         System.out.println("\nWelcome to the Notes Tool!\n"); // Welcome, start
-        System.out.println("\nCollection: " + inputCollection);
+        System.out.println("\nCollection: " + formatCollectionName(inputCollection));
         System.out.println("\nSelect operation:");
         do {
             System.out.println("\n1. Show notes");
@@ -99,6 +99,20 @@ public class NotesApp {
 
         if (input != null) // close scanner
             input.close();
+    }
+
+    private static String formatCollectionName(String name) {
+        if (name == null || name.isEmpty()) {
+            return "";
+        }
+        String[] words = name.replace("_", " ").replace("-", " ").split("\\s+");
+        StringBuilder formattedName = new StringBuilder();
+        for (String word : words) {
+            if (word.length() > 0) {
+                formattedName.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(" ");
+            }
+        }
+        return formattedName.toString().trim();
     }
 
     private static void printNotes(NotesManager nm) {
